@@ -18,9 +18,9 @@ export const HOME_SEO: PageSeo = {
   title: 'Kavinkumar M | Next.js Developer & Open-Source Package Author',
   description: 'Explore projects by Kavinkumar M, an Angular and Next.js developer and creator of the next-server-api-debugger npm package. Read engineering insights and view my work.',
   path: '/', robots: 'index,follow,max-image-preview:large',
-  image: '/assets/images/img4.jpg',
+  image: '/assets/images/kavin-portrait-dark.jpg',
   imageAlt: 'Portrait of Kavinkumar M, Angular Developer',
-  imageWidth: 1440, imageHeight: 1440, type: 'profile'
+  imageWidth: 720, imageHeight: 720, type: 'profile'
 };
 
 @Injectable({ providedIn: 'root' })

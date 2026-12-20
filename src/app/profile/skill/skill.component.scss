@@ -1,6 +1,6 @@
 /* ===== SKILLS SECTION ===== */
 .skills-section {
-  padding: 130px 0;
+  padding: 96px 0;
   background: var(--bg-secondary, #101624);
   position: relative;
 
@@ -60,7 +60,7 @@
   }
 
   .skills-subtitle {
-    color: var(--light-ink-muted, rgba(var(--neutral-rgb),0.4));
+    color: var(--text-secondary);
     font-size: 0.95rem;
     margin-bottom: 20px;
   }
@@ -81,7 +81,7 @@
   font-family: 'Space Grotesk', sans-serif !important;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--light-ink-muted, rgba(var(--neutral-rgb),0.35));
+  color: var(--text-secondary);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 28px;
@@ -139,7 +139,6 @@
   border-radius: 3px;
   transform-origin: left center;
   box-shadow: 0 0 10px rgba(139,92,246,0.3);
-  will-change: transform;
 }
 
 /* === BENTO GRID === */
@@ -203,7 +202,7 @@
 
 .bento-desc {
   font-size: 0.84rem;
-  color: var(--light-ink-soft, rgba(var(--neutral-rgb),0.45));
+  color: var(--text-secondary);
   line-height: 1.75;
 }
 
@@ -277,5 +276,5 @@
 }
 
 @media (max-width: 600px) {
-  .skills-section { padding: 90px 0; }
+  .skills-section { padding: 72px 0; }
 }

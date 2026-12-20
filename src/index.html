@@ -16,13 +16,14 @@
   <meta property="og:description" content="Practical engineering projects, SEO work, and the next-server-api-debugger npm package by Kavinkumar M.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kavinkumar-resume.vercel.app/">
-  <meta property="og:image" content="https://kavinkumar-resume.vercel.app/assets/images/img4.jpg">
+  <meta property="og:image" content="https://kavinkumar-resume.vercel.app/assets/images/kavin-portrait-dark.jpg">
   <link rel="canonical" href="https://kavinkumar-resume.vercel.app/">
+  <link rel="preload" as="image" href="/assets/images/kavin-portrait-dark.jpg" fetchpriority="high">
   <meta property="og:site_name" content="Kavinkumar Portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kavinkumar M | Next.js Developer &amp; Open-Source Package Author">
   <meta name="twitter:description" content="Developer projects, npm tooling, and technical insights from Kavinkumar M.">
-  <meta name="twitter:image" content="https://kavinkumar-resume.vercel.app/assets/images/img4.jpg">
+  <meta name="twitter:image" content="https://kavinkumar-resume.vercel.app/assets/images/kavin-portrait-dark.jpg">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -39,11 +40,13 @@
   <!-- Preconnect to font origins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Space Grotesk + Inter -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <!-- Space Grotesk + Inter + JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/download.png">
@@ -60,8 +63,6 @@
   <div class="scroll-progress-bar" id="scrollProgress"></div>
 
   <!-- Custom Cursor (desktop only) -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
 
   <app-root></app-root>
   <noscript>
@@ -127,47 +128,19 @@
     }
     document.addEventListener(visibilityChange, handleVisibilityChange, false);
 
-    // Scroll progress bar
-    window.addEventListener('scroll', function() {
-      var scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight));
-      var bar = document.getElementById('scrollProgress');
-      if (bar) bar.style.transform = 'scaleX(' + scrolled + ')';
-    });
-
-    // Custom cursor (desktop only)
-    if (window.matchMedia('(hover: hover)').matches) {
-      var dot = document.getElementById('cursorDot');
-      var ring = document.getElementById('cursorRing');
-      var mouseX = 0, mouseY = 0;
-      var ringX = 0, ringY = 0;
-      var cursorMoved = false;
-
-      document.addEventListener('mousemove', function(e) {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if (!cursorMoved) {
-          cursorMoved = true;
-          ringX = mouseX;
-          ringY = mouseY;
-          if (dot) dot.classList.add('is-visible');
-          if (ring) ring.classList.add('is-visible');
-        }
-        if (dot) { dot.style.left = mouseX + 'px'; dot.style.top = mouseY + 'px'; }
-      });
-
-      function animRing() {
-        ringX += (mouseX - ringX) * 0.12;
-        ringY += (mouseY - ringY) * 0.12;
-        if (ring) { ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px'; }
-        requestAnimationFrame(animRing);
-      }
-      animRing();
-
-      document.querySelectorAll('a, button, [data-cursor]').forEach(function(el) {
-        el.addEventListener('mouseenter', function() { if (ring) ring.classList.add('hovering'); });
-        el.addEventListener('mouseleave', function() { if (ring) ring.classList.remove('hovering'); });
-      });
+    // One passive, frame-limited scroll update for the progress indicator.
+    var scrollFrame = 0;
+    var bar = document.getElementById('scrollProgress');
+    function updateProgress() {
+      scrollFrame = 0;
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (bar) bar.style.transform = 'scaleX(' + Math.min(1, window.scrollY / max) + ')';
     }
+    window.addEventListener('scroll', function() {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateProgress);
+    }, { passive: true });
+    window.addEventListener('load', updateProgress, { once: true });
+
   </script>
 </body>
 

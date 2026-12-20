@@ -1,6 +1,6 @@
 /* Education section — dark theme redesign */
 .education-section {
-  padding: 130px 0 80px;
+  padding: 96px 0 72px;
   background: var(--bg-primary, #080B12);
   position: relative;
 
@@ -50,7 +50,7 @@
 }
 
 .section-subtitle {
-  color: var(--light-ink-muted, rgba(var(--neutral-rgb),0.4));
+  color: var(--text-secondary);
   font-size: 0.95rem;
 }
 
@@ -147,7 +147,7 @@
 
 /* Certifications Section */
 .certifications-section {
-  padding: 80px 0;
+  padding: 72px 0;
   scroll-margin-top: 88px;
   background: var(--bg-secondary, #101624);
   position: relative;
@@ -173,24 +173,26 @@
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
 .cert-card {
-  background: rgba(var(--surface-rgb), 0.5);
-  border: 1px solid rgba(var(--neutral-rgb),0.06);
-  border-radius: 16px;
-  padding: 24px;
+  background: rgba(var(--surface-rgb), 0.65);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(var(--neutral-rgb), 0.08);
+  border-radius: 18px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   min-width: 0;
 
   &:hover {
-    border-color: rgba(139,92,246,0.2);
-    transform: translateY(-3px);
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 12px 36px rgba(var(--shadow-tint), 0.22);
+    transform: translateY(-4px);
   }
 }
 
@@ -290,7 +292,7 @@
 
 /* Achievements Section */
 .achievements-section {
-  padding: 80px 0 100px;
+  padding: 72px 0 88px;
   scroll-margin-top: 88px;
   background: var(--bg-primary, #080B12);
   position: relative;
@@ -400,7 +402,7 @@
     grid-template-columns: 1fr;
   }
 
-  .education-section { padding: 90px 0 60px; }
+  .education-section { padding: 72px 0 56px; }
   .certifications-section, .achievements-section { padding-top: 64px; }
   .cert-card, .achievement-card { padding: 20px; }
 }

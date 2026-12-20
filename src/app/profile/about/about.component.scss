@@ -1,6 +1,6 @@
 /* ===== ABOUT SECTION ===== */
 .about-section {
-  padding: 130px 0;
+  padding: 96px 0;
   background: var(--bg-primary, #080B12);
   position: relative;
   overflow: hidden;
@@ -363,7 +363,7 @@
 }
 
 @media (max-width: 600px) {
-  .about-section { padding: 90px 0; }
+  .about-section { padding: 72px 0; }
 
   .quick-info-grid {
     grid-template-columns: 1fr;

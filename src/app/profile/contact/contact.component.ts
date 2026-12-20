@@ -54,7 +54,9 @@ export class ContactComponent implements OnDestroy {
   public contactForm: FormGroup;
   public toast: ToastConfig = { type: 'success', title: '', message: '', visible: false };
   public isSubmitting = false;
+  public emailCopied = false;
   private toastTimer?: ReturnType<typeof setTimeout>;
+  private copyTimer?: ReturnType<typeof setTimeout>;
 
   constructor(private formBuilder: FormBuilder, private http: HttpClient) {
     this.contactForm = this.formBuilder.group({
@@ -85,9 +87,23 @@ export class ContactComponent implements OnDestroy {
     this.toast.visible = false;
   }
 
+  public copyEmail() {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText('kavinkumar025@gmail.com').then(() => {
+        this.emailCopied = true;
+        if (this.copyTimer) clearTimeout(this.copyTimer);
+        this.copyTimer = setTimeout(() => { this.emailCopied = false; }, 1800);
+        this.showToast('success', 'Email copied', 'kavinkumar025@gmail.com is ready to paste.');
+      }).catch(() => {});
+    }
+  }
+
   ngOnDestroy() {
     if (this.toastTimer) {
       clearTimeout(this.toastTimer);
+    }
+    if (this.copyTimer) {
+      clearTimeout(this.copyTimer);
     }
   }
 

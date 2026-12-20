@@ -17,7 +17,7 @@ describe('SeoService', () => {
     expect(TestBed.inject(Title).getTitle()).toBe(HOME_SEO.title);
     expect(TestBed.inject(Meta).getTags('name="description"').length).toBe(1);
     expect(TestBed.inject(Meta).getTag('name="robots"')?.content).toBe(HOME_SEO.robots);
-    expect(TestBed.inject(Meta).getTag('property="og:image:width"')?.content).toBe('1440');
+    expect(TestBed.inject(Meta).getTag('property="og:image:width"')?.content).toBe(String(HOME_SEO.imageWidth));
     expect(TestBed.inject(Meta).getTag('property="og:url"')?.content).toBe('https://kavinkumar-resume.vercel.app/');
     expect(document.querySelectorAll('link[rel="canonical"]').length).toBe(1);
     expect(TestBed.inject(Meta).getTag('name="twitter:title"')?.content).toBe(HOME_SEO.title);

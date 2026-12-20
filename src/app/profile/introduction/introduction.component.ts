@@ -1,156 +1,83 @@
-import { Component, ElementRef, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild } from '@angular/core';
 @Component({
   selector: 'app-introduction',
   templateUrl: './introduction.component.html',
   styleUrls: ['./introduction.component.scss']
 })
 
-export class IntroductionComponent implements OnInit, AfterViewInit, OnDestroy {
+export class IntroductionComponent implements AfterViewInit, OnDestroy {
 
-  @ViewChild('textContainer', { static: true }) public textContainerRef!: ElementRef;
-  @ViewChild('heroText') heroText!: ElementRef;
-  @ViewChild('heroVisual') heroVisual!: ElementRef;
-  @ViewChild('heroBadge') heroBadge!: ElementRef;
-  @ViewChild('heroName') heroName!: ElementRef;
-  @ViewChild('heroRole') heroRole!: ElementRef;
-  @ViewChild('heroDesc') heroDesc!: ElementRef;
-  @ViewChild('heroCtas') heroCtas!: ElementRef;
-  @ViewChild('heroSocials') heroSocials!: ElementRef;
   @ViewChild('heroSection') heroSection!: ElementRef<HTMLElement>;
-  @ViewChild('reelSection') reelSection!: ElementRef<HTMLElement>;
-  @ViewChild('reelTrack') reelTrack!: ElementRef<HTMLElement>;
+  @ViewChild('portraitStage') portraitStage!: ElementRef<HTMLElement>;
+  @ViewChild('sceneHost') sceneHost!: ElementRef<HTMLElement>;
 
-  public roles = ['Angular Developer', 'Next.js Developer', 'Frontend Developer'];
-  public index = 0;
-  public roleIndex = 0;
-  public isInDeletingState = false;
   public myPhoneNumber = '919092850954';
   public experience: string = '';
 
-  private typewriterTimeout: any;
-  private scrollTriggers: ScrollTrigger[] = [];
   private pointerFrame = 0;
   private pointerX = 0;
   private pointerY = 0;
+  private sceneDispose?: () => void;
+  private sceneLoading = false;
+  private destroyed = false;
+  private onPointer = (event: PointerEvent) => this.onHeroPointerMove(event);
+  private onLeave = () => this.resetHeroPointer();
+  private onSceneEnter = () => {
+    if (this.sceneLoading) return;
+    this.sceneLoading = true;
+    void this.loadScene();
+  };
+  private loadScene = async () => {
+    try {
+      const { createHeroScene } = await import('./hero-scene');
+      if (!this.destroyed && this.sceneHost?.nativeElement) {
+        this.zone.runOutsideAngular(() => { this.sceneDispose = createHeroScene(this.sceneHost.nativeElement); });
+      }
+    } catch { /* The CSS hero remains available if WebGL is unsupported. */ }
+  };
 
-  constructor() {
+  constructor(private zone: NgZone) {
     this.calculateExperience();
   }
 
-  ngOnInit() {
-    // Keep the role visible and complete as soon as the page loads.
-  }
-
   ngAfterViewInit() {
-    this.initParallax();
-    this.initReelMotion();
-  }
-
-  private initReelMotion() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 769) return;
-    const section = this.reelSection?.nativeElement;
-    const track = this.reelTrack?.nativeElement;
-    if (!section || !track) return;
-    this.scrollTriggers.push(ScrollTrigger.create({
-      trigger: section,
-      start: 'top bottom',
-      end: 'bottom top',
-      scrub: 0.6,
-      onUpdate: self => gsap.set(track, { x: (0.5 - self.progress) * 80 })
-    }));
-  }
-
-  private initHeroAnimations() {
-    // Check for reduced motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const tl = gsap.timeline({ delay: 0.2 });
-
-    // Badge
-    tl.fromTo(this.heroBadge?.nativeElement, {
-      opacity: 0, y: -20, scale: 0.9
-    }, {
-      opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.7)'
+    this.zone.runOutsideAngular(() => {
+      this.portraitStage.nativeElement.addEventListener('pointermove', this.onPointer, { passive: true });
+      this.portraitStage.nativeElement.addEventListener('pointerleave', this.onLeave);
     });
-
-    // Name lines stagger
-    const nameLines = this.heroName?.nativeElement?.querySelectorAll('.name-line');
-    if (nameLines?.length) {
-      tl.fromTo(nameLines, {
-        opacity: 0, y: 60, skewX: -2
-      }, {
-        opacity: 1, y: 0, skewX: 0,
-        duration: 0.9, stagger: 0.15, ease: 'power4.out'
-      }, '-=0.2');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      this.zone.runOutsideAngular(() => void this.playHeroEntrance());
     }
-
-    // Role
-    tl.fromTo(this.heroRole?.nativeElement, {
-      opacity: 0, x: -30
-    }, {
-      opacity: 1, x: 0, duration: 0.6, ease: 'power3.out'
-    }, '-=0.3');
-
-    // Description
-    tl.fromTo(this.heroDesc?.nativeElement, {
-      opacity: 0, y: 30
-    }, {
-      opacity: 1, y: 0, duration: 0.7, ease: 'power3.out'
-    }, '-=0.2');
-
-    // CTAs
-    tl.fromTo(this.heroCtas?.nativeElement, {
-      opacity: 0, y: 20
-    }, {
-      opacity: 1, y: 0, duration: 0.6, ease: 'power3.out'
-    }, '-=0.3');
-
-    // Socials
-    tl.fromTo(this.heroSocials?.nativeElement, {
-      opacity: 0, y: 20
-    }, {
-      opacity: 1, y: 0, duration: 0.5, ease: 'power3.out'
-    }, '-=0.2');
-
-    // Visual
-    tl.fromTo(this.heroVisual?.nativeElement, {
-      opacity: 0, scale: 0.88, x: 40
-    }, {
-      opacity: 1, scale: 1, x: 0, duration: 1, ease: 'power4.out'
-    }, 0.4);
+    const canRender = window.innerWidth >= 768 &&
+      !reducedMotion &&
+      !window.matchMedia('(prefers-reduced-data: reduce)').matches &&
+      'WebGLRenderingContext' in window;
+    if (!canRender) return;
+    this.onSceneEnter();
   }
 
-  private initParallax() {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    // Hero text parallax on scroll
-    const st1 = ScrollTrigger.create({
-      trigger: '.hero',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: 1,
-      onUpdate: (self) => {
-        if (this.heroText?.nativeElement) {
-          gsap.set(this.heroText.nativeElement, {
-            y: self.progress * 32
-          });
+  private async playHeroEntrance(): Promise<void> {
+    try {
+      const targets = Array.from(this.heroSection.nativeElement.querySelectorAll<HTMLElement>('.hero-anim'));
+      if (!targets.length) return;
+      const { default: anime } = await import('animejs');
+      if (this.destroyed) return;
+      anime({
+        targets,
+        opacity: [0, 1],
+        translateY: [22, 0],
+        duration: 720,
+        delay: anime.stagger(65, { start: 60 }),
+        easing: 'easeOutExpo',
+        complete: () => {
+          for (const el of targets) {
+            el.style.removeProperty('opacity');
+            el.style.removeProperty('transform');
+          }
         }
-        if (this.heroVisual?.nativeElement) {
-          gsap.set(this.heroVisual.nativeElement, {
-            y: self.progress * 40,
-            scale: 1 - self.progress * 0.05
-          });
-        }
-      }
-    });
-    this.scrollTriggers.push(st1);
+      });
+    } catch { /* Hero remains immediately visible if animation chunk fails. */ }
   }
 
   public onHeroPointerMove(event: PointerEvent) {
@@ -190,32 +117,6 @@ export class IntroductionComponent implements OnInit, AfterViewInit, OnDestroy {
     link.remove();
   }
 
-  public typeWriter() {
-    const textContainer: HTMLElement = this.textContainerRef.nativeElement;
-    const currentRole = this.roles[this.roleIndex];
-    const currentText = currentRole.slice(0, this.index);
-    textContainer.textContent = currentText;
-
-    if (!this.isInDeletingState) {
-      this.index++;
-      if (this.index > currentRole.length) {
-        this.isInDeletingState = true;
-        this.typewriterTimeout = setTimeout(() => this.typeWriter(), 2800);
-      } else {
-        this.typewriterTimeout = setTimeout(() => this.typeWriter(), 90);
-      }
-    } else {
-      this.index--;
-      if (this.index === 0) {
-        this.isInDeletingState = false;
-        this.roleIndex = (this.roleIndex + 1) % this.roles.length;
-      }
-      this.typewriterTimeout = setTimeout(() => this.typeWriter(), 45);
-    }
-  }
-
-
-
   public calculateExperience() {
     const startDate = new Date(2022, 8);
     const currentDate = new Date();
@@ -229,8 +130,12 @@ export class IntroductionComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    clearTimeout(this.typewriterTimeout);
+    this.destroyed = true;
+    this.portraitStage?.nativeElement.removeEventListener('pointermove', this.onPointer);
+    this.portraitStage?.nativeElement.removeEventListener('pointerleave', this.onLeave);
+    this.portraitStage?.nativeElement.removeEventListener('pointerenter', this.onSceneEnter);
+    this.sceneDispose?.();
     if (this.pointerFrame) cancelAnimationFrame(this.pointerFrame);
-    this.scrollTriggers.forEach(st => st.kill());
+
   }
 }

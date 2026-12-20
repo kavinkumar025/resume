@@ -3,6 +3,7 @@
 
   <!-- Background elements -->
   <div class="contact-bg" aria-hidden="true">
+    <div class="contact-webgl" data-contact-scene></div>
     <div class="contact-orb contact-orb-1"></div>
     <div class="contact-orb contact-orb-2"></div>
   </div>
@@ -20,6 +21,10 @@
         Have a project in mind or a position to fill? I'm always open to new
         opportunities and collaborations. Let's create something great together.
       </p>
+      <div class="contact-trust-pill">
+        <span class="badge-pulse" aria-hidden="true"></span>
+        <span>Typically responds within 24 hours · Open to full-time, hybrid &amp; remote roles</span>
+      </div>
     </div>
 
     <div class="contact-grid">
@@ -66,12 +71,16 @@
         <div class="quick-actions">
           <a href="mailto:kavinkumar025&#64;gmail.com?subject=Regarding%20Job%20Opportunity"
              class="quick-btn primary-quick" target="_blank" id="contact-recruit-btn">
-            <i class="fa-solid fa-paper-plane"></i>
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
             Recruit Me
           </a>
+          <button type="button" class="quick-btn outline-quick" (click)="copyEmail()" id="contact-copy-email-btn">
+            <i [class]="emailCopied ? 'fa-solid fa-check' : 'fa-regular fa-copy'" aria-hidden="true"></i>
+            {{ emailCopied ? 'Email Copied!' : 'Copy Email Address' }}
+          </button>
           <a href="assets/Kavinkumar_AngularDeveloper.pdf" download="Kavinkumar_AngularDeveloper.pdf"
              class="quick-btn outline-quick" id="contact-cv-btn">
-            <i class="fa-solid fa-download"></i>
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
             Download CV
           </a>
         </div>

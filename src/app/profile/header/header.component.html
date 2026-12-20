@@ -15,14 +15,13 @@
 
     <!-- Desktop Nav Links -->
     <ul class="nav-links" role="list">
-      <li *ngFor="let section of sections">
+      <li *ngFor="let section of desktopSections">
         <a class="nav-link" [class.active]="activeSection === section.id"
            [attr.href]="'#' + section.id" (click)="scrollTo(section.id, $event)">
           {{ section.label }}
           <span class="nav-link-underline"></span>
         </a>
       </li>
-      <li><a class="nav-link" href="/seo">SEO Work</a></li>
     </ul>
 
     <!-- CTA Button (desktop) -->
@@ -73,7 +72,6 @@
           <i class="fa-solid fa-arrow-right mobile-nav-arrow"></i>
         </a>
       </li>
-      <li><a class="mobile-nav-link" href="/seo">SEO Work</a></li>
     </ul>
     <div class="mobile-drawer-footer">
       <a href="mailto:kavinkumar025&#64;gmail.com" class="mobile-hire-btn" (click)="closeMenu()">

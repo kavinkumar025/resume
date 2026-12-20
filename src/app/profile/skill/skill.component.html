@@ -21,7 +21,7 @@
               <i [class]="skill.icon" *ngIf="skill.icon"></i>
               <span class="skill-name-text">{{ skill.name }}</span>
             </div>
-            <span class="skill-label-right">{{ skill.level }}</span>
+            <span class="skill-label-right">{{ skill.level }} <b>{{ skill.percent }}%</b></span>
           </div>
           <div class="skill-track">
             <div class="skill-fill" [style.width]="skill.percent + '%'"

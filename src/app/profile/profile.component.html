@@ -1,5 +1,6 @@
 <app-header></app-header>
-<main class="page-content" id="main-content" tabindex="-1" (contextmenu)="onRightClick($event)">
+<div class="site-cursor" aria-hidden="true"><span></span></div>
+<main class="page-content" id="main-content" tabindex="-1">
     <app-introduction></app-introduction>
     <app-about></app-about>
     <app-experience></app-experience>
@@ -11,16 +12,50 @@
           <p class="npm-feature-lead">Meet <strong>next-server-api-debugger</strong> — an npm package I created and maintain to help inspect supported Next.js server-side API requests in the browser Console during local development.</p>
           <p class="npm-feature-note">Designed for Next.js 16 App Router. Automatic integration is available, but server-side fetch interception is best-effort; production use is not supported.</p>
           <div class="npm-feature-tags" aria-label="Technologies"><span>Next.js 16</span><span>Node.js</span><span>TypeScript</span><span>Developer tooling</span></div>
+          <button type="button" class="npm-install-cmd" (click)="copyNpmCommand()" [attr.aria-label]="npmCopied ? 'Install command copied' : 'Copy npm install command'">
+            <span class="cmd-prefix" aria-hidden="true">$</span>
+            <code>npm i -D next-server-api-debugger</code>
+            <span class="cmd-copy-state">
+              <i [class]="npmCopied ? 'fa-solid fa-check' : 'fa-regular fa-copy'" aria-hidden="true"></i>
+              {{ npmCopied ? 'Copied!' : 'Copy' }}
+            </span>
+          </button>
           <div class="npm-feature-links">
             <a class="npm-feature-primary" href="/npm/next-server-api-debugger"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Explore the package</a>
             <a href="https://www.npmjs.com/package/next-server-api-debugger" target="_blank" rel="noopener noreferrer">npm <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             <a href="https://github.com/kavinkumar025/next-server-api-debugger" target="_blank" rel="noopener noreferrer">GitHub source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
         </div>
-        <a class="npm-feature-visual" href="/insights/nextjs-server-api-debugging" aria-label="Read how server-side requests reach the browser Console">
+        <a class="npm-feature-visual npm-feature-window" href="/insights/nextjs-server-api-debugging" aria-label="Read how server-side requests reach the browser Console">
+          <div class="mock-chrome" aria-hidden="true">
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+            <span class="mock-url">devtools · console output</span>
+          </div>
           <img src="/assets/next-server-api-debugger-cover.png" width="1280" height="720" loading="lazy" decoding="async" alt="Illustration of Next.js server API request logs for GET and POST requests in a browser console">
           <span>Read the behind-the-scenes guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </a>
+      </div>
+    </section>
+    <section class="chapter-bridge chapter-bridge--systems" aria-labelledby="systems-title" data-chapter="systems">
+      <div class="chapter-bridge__inner chapter-bridge__inner--reverse">
+        <div class="chapter-bridge__copy">
+          <span class="chapter-bridge__eyebrow">02 / The toolkit</span>
+          <h2 id="systems-title">My <em>toolkit.</em></h2>
+          <p>Angular and TypeScript for modular applications. Next.js for storefronts. Jasmine and Karma for testing.</p>
+          <a href="#skill" class="chapter-bridge__link">Explore my skills <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="chapter-bridge__visual systems-board" aria-hidden="true">
+          <div class="systems-board__webgl" data-systems-scene></div>
+          <div class="systems-board__grid">
+            <span class="systems-board__tile systems-board__tile--one">UI</span>
+            <span class="systems-board__tile systems-board__tile--two">UX</span>
+            <span class="systems-board__tile systems-board__tile--three">API</span>
+            <span class="systems-board__tile systems-board__tile--four">A11Y</span>
+            <span class="systems-board__tile systems-board__tile--five">PERF</span>
+            <span class="systems-board__tile systems-board__tile--six">SHIP</span>
+          </div>
+          <span class="systems-board__caption">ONE SYSTEM / MANY MOVING PARTS</span>
+        </div>
       </div>
     </section>
     <app-skill></app-skill>

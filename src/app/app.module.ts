@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { TechnologyTagsComponent } from './shared/technology-tags.component';
@@ -12,7 +11,7 @@ import { ExperienceComponent } from './profile/experience/experience.component';
 import { EducationComponent } from './profile/education/education.component';
 import { SkillComponent } from './profile/skill/skill.component';
 import { ContactComponent } from './profile/contact/contact.component';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { ScrollComponent } from './profile/scroll/scroll.component';
 import { ReferenceComponent } from './profile/reference/reference.component';
@@ -33,9 +32,7 @@ import { ReferenceComponent } from './profile/reference/reference.component';
   ],
   imports: [
     BrowserModule,
-    BrowserAnimationsModule,
     AppRoutingModule,
-    FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
   ],

@@ -16,16 +16,20 @@ export class HeaderComponent implements OnDestroy {
   @ViewChild('menuDrawer') menuDrawer?: ElementRef<HTMLElement>;
 
   sections = [
-    { id: 'about', label: 'About' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'npm-package', label: 'Open Source' },
-    { id: 'skill', label: 'Skills' },
-    { id: 'education', label: 'Education' },
-    { id: 'certifications', label: 'Certificates' },
-    { id: 'achievements', label: 'Highlights' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'about', label: 'About', desktop: true },
+    { id: 'experience', label: 'Experience', desktop: true },
+    { id: 'projects', label: 'Projects', desktop: true },
+    { id: 'npm-package', label: 'Open Source', desktop: true },
+    { id: 'skill', label: 'Skills', desktop: true },
+    { id: 'education', label: 'Education', desktop: true },
+    { id: 'certifications', label: 'Certificates', desktop: false },
+    { id: 'achievements', label: 'Highlights', desktop: false },
+    { id: 'contact', label: 'Contact', desktop: true }
   ];
+
+  get desktopSections() {
+    return this.sections.filter(section => section.desktop);
+  }
 
   @HostListener('window:scroll')
   onWindowScroll() {
