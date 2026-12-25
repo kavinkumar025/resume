@@ -13,9 +13,9 @@
 #mobile-navigation .drawer-close i { display:none; }
 #mobile-navigation .mobile-nav-num { color:var(--accent-cyan); }
 @media (max-width:1260px) {
-  html body app-header .navbar { top:0; left:0; right:0; width:100%; max-width:none; transform:none; border-radius:0; margin:0; padding:9px 0; background:var(--nav-background); border-bottom:1px solid var(--border-mid); }
+  html body app-header .navbar[aria-label] { top:0; left:0; right:0; width:100%; max-width:none; transform:none; border-radius:0; margin:0; padding:9px 0; background:var(--nav-background); border-bottom:1px solid var(--border-mid); }
   html body app-header .nav-container { padding:0 clamp(12px,4vw,40px); gap:12px; }
-  html body .navbar .nav-brand { margin-right:auto; gap:9px; }
+  html body app-header .navbar[aria-label] .nav-brand { margin-right:auto; gap:9px; }
   #mobile-navigation { width:min(89vw,360px); }
   #mobile-navigation .mobile-drawer-header { padding:12px 20px; }
   #mobile-navigation .mobile-nav-list { padding:12px 16px; }
@@ -27,40 +27,40 @@
   html body #main-content #introduction.hero { min-height:0; }
   #main-content #introduction .hero-content { padding:108px clamp(16px,5vw,46px) 36px; gap:28px; grid-template-columns:minmax(0,1fr); max-width:680px; }
   #main-content #introduction .hero-visual { order:-1; }
-  #introduction :is(.hero-proof-row,.hero-tech-chips,.role-prefix,.metric-divider) { display:none; }
+  #main-content #introduction .hero-content :is(.hero-proof-row,.hero-tech-chips,.role-prefix,.metric-divider) { display:none; }
   #main-content #introduction .portrait-stage { width:clamp(126px,36vw,182px); margin:0; }
-  #introduction .portrait-orbit--outer { inset:-16%; }
-  #introduction .portrait-orbit--inner { inset:-10%; }
-  #introduction .hero-text { padding:0; text-align:center; align-items:center; }
-  #introduction .hero-status-row { justify-content:center; gap:9px; margin-bottom:17px; }
-  #introduction .hero-badge { padding:6px 11px; font-size:.73rem; gap:7px; }
-  #introduction .hero-location { font-size:.69rem; }
-  #introduction .hero-name { margin:0; max-width:100%; }
-  #introduction .hero-name .name-line-1 { font-size:clamp(.65rem,2.8vw,.8rem); line-height:1.5; letter-spacing:.115em; margin:0 0 .35rem; }
-  #introduction .hero-name .name-line-2 { font-size:clamp(2rem,12vw,4.3rem); margin:0; line-height:1.09; }
-  #introduction .hero-role-wrap { min-height:0; margin:.6rem 0; font-size:clamp(.82rem,3.6vw,1.05rem); line-height:1.45; justify-content:center; }
-  #introduction .hero-desc { font-size:clamp(.93rem,3.85vw,1.05rem); line-height:1.58; margin:0 0 20px; text-wrap:pretty; max-width:48ch; }
-  #introduction .hero-ctas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100%; max-width:400px; margin:0 0 12px; }
-  #introduction .hero-ctas > :is(a,button) { padding:11px 5px; gap:6px; border-radius:14px; font-size:clamp(.81rem,3.55vw,.96rem); width:100%; justify-content:center; }
-  #introduction .hero-ctas .btn-ghost { grid-column:1/-1; justify-self:center; max-width:152px; border:0; background:none; text-decoration:underline; text-underline-offset:5px; }
-  #introduction .hero-socials { justify-content:center; margin:0; }
-  #introduction .social-icon { width:44px; height:44px; }
+  #main-content #introduction .portrait-orbit--outer { inset:-16%; }
+  #main-content #introduction .portrait-orbit--inner { inset:-10%; }
+  #main-content #introduction .hero-text { padding:0; text-align:center; align-items:center; }
+  #main-content #introduction .hero-status-row { justify-content:center; gap:9px; margin-bottom:17px; }
+  #main-content #introduction .hero-badge { padding:6px 11px; font-size:.73rem; gap:7px; }
+  #main-content #introduction .hero-location { font-size:.69rem; }
+  #main-content #introduction .hero-name { margin:0; max-width:100%; }
+  #main-content #introduction .hero-name .name-line-1 { font-size:clamp(.65rem,2.8vw,.8rem); line-height:1.5; letter-spacing:.115em; margin:0 0 .35rem; }
+  #main-content #introduction .hero-name .name-line-2 { font-size:clamp(2rem,12vw,4.3rem); margin:0; line-height:1.09; }
+  #main-content #introduction .hero-role-wrap { min-height:0; margin:.6rem 0; font-size:clamp(.82rem,3.6vw,1.05rem); line-height:1.45; justify-content:center; }
+  #main-content #introduction .hero-desc { font-size:clamp(.93rem,3.85vw,1.05rem); line-height:1.58; margin:0 0 20px; text-wrap:pretty; max-width:48ch; }
+  #main-content #introduction .hero-ctas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100%; max-width:400px; margin:0 0 12px; }
+  #main-content #introduction .hero-ctas > :is(a,button) { padding:11px 5px; gap:6px; border-radius:14px; font-size:clamp(.81rem,3.55vw,.96rem); width:100%; justify-content:center; }
+  #main-content #introduction .hero-ctas .btn-ghost { grid-column:1/-1; justify-self:center; max-width:152px; border:0; background:none; text-decoration:underline; text-underline-offset:5px; }
+  #main-content #introduction .hero-socials { justify-content:center; margin:0; }
+  #main-content #introduction .social-icon { width:44px; height:44px; }
   #main-content #introduction .hero-metrics { order:5; display:grid; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:23px 0 0; padding:17px 0; align-items:start; border:1px solid var(--border-mid); border-radius:20px; background:rgba(var(--surface-rgb),.65); }
-  #introduction .metric-item { gap:5px; padding:0 5px; text-align:center; }
-  #introduction .metric-item:nth-child(3) { border-inline:1px solid var(--border-mid); }
-  #introduction .metric-value { font-size:clamp(.95rem,4.1vw,1.35rem); }
-  #introduction .metric-label { font-size:.73rem; line-height:1.35; letter-spacing:0; text-wrap:balance; }
+  #main-content #introduction .metric-item { gap:5px; padding:0 5px; text-align:center; }
+  #main-content #introduction .metric-item:nth-child(3) { border-inline:1px solid var(--border-mid); }
+  #main-content #introduction .metric-value { font-size:clamp(.95rem,4.1vw,1.35rem); }
+  #main-content #introduction .metric-label { font-size:.73rem; line-height:1.35; letter-spacing:0; text-wrap:balance; }
 }
 @media (min-width:741px) and (max-width:1024px) {
   #main-content #introduction .hero-content { max-width:100%; padding:118px 4vw 52px; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; }
   #main-content #introduction .hero-visual { order:2; gap:16px; }
   #main-content #introduction .portrait-stage { width:24vw; margin:0 0 18px; }
-  #introduction .hero-tech-chips { display:flex; flex-wrap:wrap; justify-content:center; }
-  #introduction .hero-text { text-align:left; align-items:start; }
-  #introduction .hero-name .name-line-2 { font-size:6.8vw; }
-  #introduction .hero-ctas { display:flex; flex-flow:row wrap; max-width:none; }
-  #introduction .hero-ctas > :is(a,button) { width:auto; padding-inline:14px; font-size:.87rem; }
-  #introduction .hero-socials { justify-content:start; }
+  #main-content #introduction .hero-content .hero-tech-chips { display:flex; flex-wrap:wrap; justify-content:center; }
+  #main-content #introduction .hero-text { text-align:left; align-items:start; }
+  #main-content #introduction .hero-name .name-line-2 { font-size:6.8vw; }
+  #main-content #introduction .hero-ctas { display:flex; flex-flow:row wrap; max-width:none; }
+  #main-content #introduction .hero-ctas > :is(a,button) { width:auto; padding-inline:14px; font-size:.87rem; }
+  #main-content #introduction .hero-socials { justify-content:start; }
 }
 @media (max-width:740px) {
   html body #main-content :is(.about-section,.experience-section,.projects-section,.skills-section,.education-section,.certifications-section,.achievements-section,.contact-section,.npm-feature-section,.hero-reel) { padding:46px clamp(16px,5vw,32px); }
@@ -88,8 +88,8 @@
   #main-content :is(.contact-container,.npm-feature-container,.skills-container,.projects-container) > * { min-width:0; }
 }
 @media (max-width:360px) {
-  html body .navbar .brand-name { font-size:.86rem; }
-  #introduction .hero-location { display:none; }
+  html body app-header .navbar[aria-label] .brand-name { font-size:.86rem; }
+  #main-content #introduction .hero-location { display:none; }
   #about .quick-info-grid { grid-template-columns:minmax(0,1fr); }
   #about .detail-card { flex-direction:column; }
 }
