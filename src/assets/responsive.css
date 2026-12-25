@@ -24,7 +24,7 @@
   #main-content .hero-scroll-cue { display:none; }
 }
 @media (max-width:1024px) {
-  html body #introduction { min-height:0; }
+  html body #main-content #introduction.hero { min-height:0; }
   #main-content #introduction .hero-content { padding:108px clamp(16px,5vw,46px) 36px; gap:28px; grid-template-columns:minmax(0,1fr); max-width:680px; }
   #main-content #introduction .hero-visual { order:-1; }
   #introduction :is(.hero-proof-row,.hero-tech-chips,.role-prefix,.metric-divider) { display:none; }

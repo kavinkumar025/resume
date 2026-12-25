@@ -67,6 +67,25 @@ code{background:rgba(129,98,206,.12);border-radius:3px;padding:0 4px;font-size:.
 :root[data-theme='light'] a{color:#55319d}
 :root[data-theme='light'] .action-primary{color:#fff}
 :root[data-theme='light'] .action-primary:hover{color:#fff}
-@media(max-width:850px){.content-layout,.story-grid{grid-template-columns:1fr}.page-aside{position:static}.top-links{gap:10px}.top-links>a{font-size:.75rem}}
+@media(max-width:850px){.content-layout,.story-grid{grid-template-columns:minmax(0,1fr)}.page-aside{position:static}.top-links{gap:10px}.top-links>a{font-size:.75rem}}
 @media(max-width:500px){.wrap{width:min(100% - 28px,1110px)}.top-nav{flex-wrap:wrap}.top-links{width:100%;justify-content:space-between}.action-row{align-items:stretch}.action-row a{width:100%;justify-content:center}.article-header{padding-top:54px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* A long code sample must only size the code block, never the page. */
+.content-layout > *, .story-grid > * { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:600px) {
+  .top-nav { position:relative; flex-wrap:wrap; gap:10px; padding-block:10px 4px; }
+  .top-links { width:100%; justify-content:space-between; gap:6px; }
+  .top-links .theme-control { position:absolute; right:0; top:8px; }
+  .top-links > a { display:flex; align-items:center; min-height:42px; font-size:.82rem; }
+  .article-header, .page-hero { padding-top:34px; }
+  .article-header h1, .page-hero h1 { font-size:clamp(1.85rem,8.5vw,2.6rem); line-height:1.16; text-wrap:balance; }
+  .page-hero .eyebrow-highlight { display:inline-block; font:600 clamp(.88rem,4.4vw,1.25rem)/1.5 monospace; margin-bottom:12px; letter-spacing:0; }
+  .lede, .longform p, .article-prose p { font-size:1rem; line-height:1.7; }
+  .action-row > a { width:100%; justify-content:center; }
+  .diagram { flex-direction:column; gap:6px; }
+  .diagram div { width:100%; }
+  .diagram span { transform:rotate(90deg); line-height:1; }
+  pre { padding:14px; font-size:.82rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+  pre code { overflow-wrap:anywhere; }
+}
